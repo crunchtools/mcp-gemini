@@ -105,3 +105,11 @@ repo-kinds = ["mcp-server"]
 image = "quay.io/crunchtools/mcp-gemini"
 boot = "mcp"
 boot-env = "GEMINI_API_KEY=gate-dummy\n"
+
+# Pillow 13.0.0 is the latest release and GHSA-rr9w-vmjp-9cg9 has no fix in
+# one yet. Drop this entry once a release past 13.0.0 is locked.
+[[tool.sdlc.push.pip-audit.exceptions]]
+package = "pillow"
+id = "GHSA-rr9w-vmjp-9cg9"
+reason = "Crash in ImageMath integer divide and modulo; mcp-gemini imports only PIL.Image, and Pillow's other modules do not import ImageMath. Remove when a Pillow release past 13.0.0 is locked."
+expires = 2027-03-22
